@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Multi-Step Form</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+<style>
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background: #fff;
+}
+
+.form-box {
+    width: 600px;
+    margin: 40px auto;
+    position: relative;
+}
+
+input.step-radio {
+    display: none;
+}
+
+fieldset {
+    border: 2px solid #999;
+    padding: 30px;
+    display: none; 
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+    box-sizing: border-box;
+}
+
+fieldset.active {
+    display: block;
+}
+
+legend {
+    font-size: 20px;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+input,
+select,
+textarea,
+button,
+label {
+    font-family: 'Times New Roman', Times, serif;
+}
+
+label {
+    display: block;
+    margin-top: 20px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    width: 70%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+textarea {
+    height: 40px; 
+    resize: none;
+    line-height: 20px;
+}
+
+.cnic {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.cnic input {
+    width: 18px;
+    text-align: center;
+    padding: 3px 0;
+    font-size: 16px;
+    height: 10px;
+}
+
+.cnic span {
+    font-weight: bold;
+    margin: 0 5px;
+}
+
+#step3 label.select-inline {
+    display: inline-block;
+    width: 200px;
+    vertical-align: middle;
+    margin-top: 20px;
+}
+
+#step3 select {
+    display: inline-block;
+    width: calc(70% - 210px);
+    margin-top: 20px;
+    vertical-align: middle;
+}
+
+#step3 .radio-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+#step3 .radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 0;
+}
+
+.checkbox {
+    margin-top: 15px;
+}
+
+.btn-group {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.btn {
+    background: #0b3c5d;
+    color: white;
+    border: none;
+    height: 42px;
+    min-width: 120px;
+    padding: 0 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn i {
+    font-size: 14px;
+}
+
+.btn:hover {
+    opacity: 0.5;
+}
+
+#step1-radio:checked ~ .form-box #step1,
+#step2-radio:checked ~ .form-box #step2,
+#step3-radio:checked ~ .form-box #step3 {
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<input type="radio" name="step" id="step1-radio" class="step-radio" checked>
+<input type="radio" name="step" id="step2-radio" class="step-radio">
+<input type="radio" name="step" id="step3-radio" class="step-radio">
+
+<div class="form-box">
+
+<fieldset id="step1">
+    <legend>Account</legend>
+
+    <label>Email Address:</label>
+    <input type="email" placeholder="Enter Email">
+
+    <label>Password:</label>
+    <input type="password" placeholder="Enter Password">
+
+    <label>Confirm Password:</label>
+    <input type="password" placeholder="Confirm Password">
+
+    <div class="btn-group">
+        <label class="btn">
+            <i class="fa-solid fa-arrow-left"></i> Back
+        </label>
+        <label for="step2-radio" class="btn">
+            Next <i class="fa-solid fa-arrow-right"></i>
+        </label>
+    </div>
+</fieldset>
+
+
+
+
+<fieldset id="step2">
+    <legend>Personal Details</legend>
+
+    <label>First Name:</label>
+    <input type="text" placeholder="Enter First Name">
+
+    <label>Last Name:</label>
+    <input type="text" placeholder="Enter Last Name">
+
+    <label>CNIC:</label>
+    <div class="cnic">
+        <input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1">
+        <span>-</span>
+        <input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1">
+        <input maxlength="1"><input maxlength="1">
+        <span>-</span>
+        <input maxlength="1">
+    </div>
+
+    <label>Social Link:</label>
+    <input type="text" placeholder="Enter Facebook/Linkedin profile link">
+
+    <div class="btn-group">
+        <label for="step1-radio" class="btn">
+            <i class="fa-solid fa-arrow-left"></i> Back
+        </label>
+        <label for="step3-radio" class="btn">
+            Next <i class="fa-solid fa-arrow-right"></i>
+        </label>
+    </div>
+</fieldset>
+
+
+
+
+
+<fieldset id="step3">
+    <legend>Your Review</legend>
+
+    <label class="select-inline">How did you hear about us?</label>
+    <select>
+        <option>Select your option</option>
+        <option>Facebook</option>
+        <option>Google</option>
+        <option>Friend</option>
+    </select>
+
+    <label>Would you visit again?</label>
+    <div class="radio-group">
+        <label><input type="radio" name="visit"> Yes</label>
+        <label><input type="radio" name="visit"> No</label>
+        <label><input type="radio" name="visit"> Maybe</label>
+    </div>
+
+    <label>Comments:</label>
+    <textarea placeholder="Enter your comments here..."></textarea>
+
+    <label>Documents:</label>
+    <input type="file">
+
+    <div class="checkbox">
+        <input type="checkbox" checked>
+        <span> Sign me up for email updates</span>
+    </div>
+
+    <div class="btn-group">
+        <label for="step2-radio" class="btn">
+            <i class="fa-solid fa-arrow-left"></i> Back
+        </label>
+        <label class="btn">
+            Submit <i class="fa-solid fa-arrow-right"></i>
+        </label>
+    </div>
+</fieldset>
+
+</div>
+</body>
+</html>
